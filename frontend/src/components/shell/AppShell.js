@@ -97,33 +97,3 @@ export const Section = ({
         {children}
     </section>
 );
-
-/**
- * The ambient background used on the landing page and auth screens: a
- * static gradient mesh plus a slow-drifting orb.
- *
- * Both layers are `pointer-events: none` and purely decorative, and the orb
- * animation is a transform-only loop so it stays on the compositor.
- */
-export const Aurora = ({ orbs = true, grid = false }) => (
-    <div className="aurora" aria-hidden="true">
-        <div className="aurora__mesh" />
-
-        {grid && <div className="aurora__grid" />}
-
-        {orbs && (
-            <>
-                <motion.span
-                    className="aurora__orb aurora__orb--violet"
-                    animate={{ x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
-                    transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.span
-                    className="aurora__orb aurora__orb--cyan"
-                    animate={{ x: [0, -50, 25, 0], y: [0, 25, -25, 0] }}
-                    transition={{ duration: 32, repeat: Infinity, ease: "easeInOut" }}
-                />
-            </>
-        )}
-    </div>
-);

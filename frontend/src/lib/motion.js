@@ -34,7 +34,7 @@ export const pageVariants = {
     animate: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.34, ease: EASE_OUT }
+        transition: { duration: 0.18, ease: EASE_OUT }
     },
     exit: {
         opacity: 0,
@@ -61,13 +61,13 @@ export const riseChild = {
     animate: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.5, ease: EASE_OUT }
+        transition: { duration: 0.18, ease: EASE_OUT }
     }
 };
 
 export const fadeChild = {
     initial: { opacity: 0 },
-    animate: { opacity: 1, transition: { duration: 0.4, ease: EASE_OUT } }
+    animate: { opacity: 1, transition: { duration: 0.18, ease: EASE_OUT } }
 };
 
 export const scaleChild = {
@@ -75,7 +75,7 @@ export const scaleChild = {
     animate: {
         opacity: 1,
         scale: 1,
-        transition: { duration: 0.42, ease: EASE_OUT }
+        transition: { duration: 0.18, ease: EASE_OUT }
     }
 };
 
@@ -97,7 +97,7 @@ export const revealProps = {
 
 export const overlayVariants = {
     initial: { opacity: 0 },
-    animate: { opacity: 1, transition: { duration: 0.2, ease: EASE_OUT } },
+    animate: { opacity: 1, transition: { duration: 0.18, ease: EASE_OUT } },
     exit: { opacity: 0, transition: { duration: 0.15 } }
 };
 
@@ -107,7 +107,7 @@ export const modalVariants = {
         opacity: 1,
         scale: 1,
         y: 0,
-        transition: { duration: 0.26, ease: EASE_OUT }
+        transition: { duration: 0.18, ease: EASE_OUT }
     },
     exit: {
         opacity: 0,
@@ -134,7 +134,7 @@ export const toastVariants = {
         opacity: 1,
         x: 0,
         scale: 1,
-        transition: { duration: 0.32, ease: EASE_SPRING }
+        transition: { duration: 0.18, ease: EASE_SPRING }
     },
     exit: {
         opacity: 0,

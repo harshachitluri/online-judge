@@ -178,7 +178,7 @@ const Chronicle = () => {
             <PageHeader
                 eyebrow={MODULE.chronicle.group}
                 title={MODULE.chronicle.label}
-                description="Every submission you have ever made, with its verdict, timings and the exact source you sent."
+                description="Review verdicts, runtimes and submitted code."
                 actions={
                     <Button variant="secondary" to={MODULE.telemetry.path} icon={Icons.LuActivity}>
                         Analytics
@@ -187,7 +187,7 @@ const Chronicle = () => {
             >
                 {!loading && all.length > 0 && (
                     <>
-                        <div className="autogrid" style={{ "--min": "200px" }}>
+                        <div className="autogrid stats-grid" style={{ "--min": "200px" }}>
                             <StatTile
                                 label="Total submissions"
                                 value={fmtNumber(data.totalSubmissions)}
@@ -275,7 +275,7 @@ const Chronicle = () => {
                 <EmptyState
                     icon={Icons.LuHistory}
                     title="No submissions yet"
-                    body="Everything you send to the judge is recorded here, permanently and privately."
+                    body="Submit a solution to see its verdict and source code here."
                     action={<Button variant="primary" to={MODULE.vault.path}>Browse Problems</Button>}
                 />
             ) : filtered.length === 0 ? (
@@ -297,7 +297,7 @@ const Chronicle = () => {
                 />
             ) : (
                 <div className="table-wrap">
-                    <table className="table table--rowlink">
+                    <table className="table submission-table">
                         <thead>
                             <tr>
                                 <th scope="col">Problem</th>

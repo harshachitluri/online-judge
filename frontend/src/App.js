@@ -2,8 +2,9 @@ import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 
+import { useLocalStorage } from "./hooks";
 import { AuthProvider } from "./context/AuthContext";
-import { ThemeProvider } from "./context/ThemeContext";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import { ProtectedRoute, AdminRoute, GuestRoute } from "./components/shell/Guards";
 import { PageTransition } from "./components/shell/AppShell";
@@ -66,15 +67,19 @@ const MarketingLayout = ({ children }) => (
  | account). Used for every protected and admin route, including the Forge —
  | its own internal layout still fits in the remaining column.
  */
-const AppLayout = ({ children }) => (
-    <div className="app-shell">
-        <Sidebar />
-        <div className="app-shell__main">
-            <TopNav />
-            {children}
+const AppLayout = ({ children }) => {
+    const [compact, setCompact] = useLocalStorage("codejudge.compactSidebar", false);
+
+    return (
+        <div className={compact ? "app-shell app-shell--compact" : "app-shell"}>
+            <Sidebar compact={compact} />
+            <div className="app-shell__main">
+                <TopNav compact={compact} onToggleSidebar={() => setCompact(!compact)} />
+                {children}
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 const AnimatedRoutes = () => {
     const location = useLocation();
@@ -148,7 +153,7 @@ const AnimatedRoutes = () => {
                         />
                         <Route
                             path={`${MODULE.forge.path}/:slug`}
-                            element={<AppLayout><Forge /></AppLayout>}
+                            element={<AppLayout><main id="main"><Forge /></main></AppLayout>}
                         />
                         <Route
                             path={MODULE.pathways.path}
@@ -226,21 +231,27 @@ const AnimatedRoutes = () => {
     );
 };
 
+function AppContent() {
+    const { reduceMotion } = useTheme();
+    return (
+        <MotionConfig reducedMotion={reduceMotion ? "always" : "user"}>
+            <ToastProvider>
+                <BrowserRouter>
+                    <AuthProvider>
+                        <a href="#main" className="skip-link">Skip to content</a>
+                        <AnimatedRoutes />
+                    </AuthProvider>
+                </BrowserRouter>
+            </ToastProvider>
+        </MotionConfig>
+    );
+}
+
 function App() {
     return (
-        // reducedMotion="user" makes every Framer animation respect the OS setting.
-        <MotionConfig reducedMotion="user">
-            <ThemeProvider>
-                <ToastProvider>
-                    <BrowserRouter>
-                        <AuthProvider>
-                            <a href="#main" className="skip-link">Skip to content</a>
-                            <AnimatedRoutes />
-                        </AuthProvider>
-                    </BrowserRouter>
-                </ToastProvider>
-            </ThemeProvider>
-        </MotionConfig>
+        <ThemeProvider>
+            <AppContent />
+        </ThemeProvider>
     );
 }
 

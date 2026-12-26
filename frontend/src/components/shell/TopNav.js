@@ -126,9 +126,16 @@ const AccountMenu = ({ user, isAdmin, onLogout }) => {
 
 /* ── TopNav ────────────────────────────────────────────────────────────── */
 
-const TopNav = () => {
+const landingLinks = [
+    ["#workspace", "Workspace"],
+    ["#capabilities", "Features"],
+    ["#proof", "How it works"],
+    ["#trajectory", "Roadmap"]
+];
+
+const TopNav = ({ compact, onToggleSidebar }) => {
     const { user, isAuthenticated, isAdmin, logout } = useAuth();
-    const { scheme, toggleScheme } = useTheme();
+    const { resolvedScheme, toggleScheme } = useTheme();
 
     const [paletteOpen, setPaletteOpen] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
@@ -159,39 +166,50 @@ const TopNav = () => {
 
     const sections = isAuthenticated ? sidebarSections({ isAdmin }) : [];
 
+    const current = Object.values(MODULE).find(module =>
+        location.pathname === module.path || location.pathname.startsWith(module.path + "/")
+    );
+
     return (
         <>
-            <header className={`topnav ${isAuthenticated ? "topnav--framed" : scrolled ? "topnav--scrolled" : ""}`}>
-                <div className={`topnav__inner ${isAuthenticated ? "topnav__inner--app" : ""}`}>
+            <header className={`topnav ${onToggleSidebar ? "topnav--framed" : scrolled ? "topnav--scrolled" : ""}`}>
+                <div className={`topnav__inner ${onToggleSidebar ? "topnav__inner--app" : ""}`}>
                     <div className="topnav__lead">
-                        {isAuthenticated && (
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                iconOnly
-                                icon={Icons.LuMenu}
-                                className="topnav__burger"
-                                onClick={() => setDrawerOpen(true)}
-                                aria-label="Open navigation"
-                            />
-                        )}
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            iconOnly
+                            icon={Icons.LuMenu}
+                            className={onToggleSidebar ? "topnav__burger" : "topnav__burger landing-menu"}
+                            onClick={() => setDrawerOpen(true)}
+                            aria-label="Open navigation"
+                        />
 
+                        {onToggleSidebar && (
+                            <>
+                                <Button variant="ghost" size="sm" iconOnly
+                                    className="sidebar-toggle"
+                                    aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+                                    title={compact ? "Expand sidebar" : "Collapse sidebar"}
+                                    icon={compact ? Icons.LuPanelLeftOpen : Icons.LuPanelLeftClose}
+                                    onClick={onToggleSidebar}
+                                />
+                                <div className="topnav__path">
+                                    {current?.group && <span>{current.group}</span>}
+                                    {current?.label}
+                                </div>
+                            </>
+                        )}
                         {/* The Sidebar already carries the logo on desktop —
                             this copy only shows on mobile / marketing, via CSS. */}
                         <Logo to={isAuthenticated ? MODULE.deck.path : "/"} className="topnav__logo" />
                     </div>
 
-                    {!isAuthenticated && (
+                    {!onToggleSidebar && (
                         <nav className="topnav__modules topnav__modules--marketing" aria-label="Primary">
-                            <a href="/#capabilities" className="navitem">
-                                <span className="navitem__label">Capabilities</span>
-                            </a>
-                            <a href="/#proof" className="navitem">
-                                <span className="navitem__label">Proof</span>
-                            </a>
-                            <a href="/#trajectory" className="navitem">
-                                <span className="navitem__label">Trajectory</span>
-                            </a>
+                            {landingLinks.map(([href, label]) => (
+                                <a key={href} href={href} className="navitem">{label}</a>
+                            ))}
                         </nav>
                     )}
 
@@ -205,7 +223,7 @@ const TopNav = () => {
                             >
                                 <Icons.LuSearch size={14} aria-hidden="true" />
                                 <span>Search</span>
-                                <kbd>⌘K</kbd>
+                                <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</kbd>
                             </button>
                         )}
 
@@ -213,15 +231,18 @@ const TopNav = () => {
                             variant="ghost"
                             size="sm"
                             iconOnly
-                            icon={scheme === "light" ? Icons.LuMoon : Icons.LuSun}
+                            icon={resolvedScheme === "light" ? Icons.LuMoon : Icons.LuSun}
                             onClick={toggleScheme}
                             aria-label={
-                                scheme === "light" ? "Switch to dark theme" : "Switch to light theme"
+                                resolvedScheme === "light" ? "Switch to dark theme" : "Switch to light theme"
                             }
                         />
 
                         {isAuthenticated ? (
                             <>
+                                {!onToggleSidebar && (
+                                    <Button variant="primary" size="sm" to={MODULE.deck.path}>Dashboard</Button>
+                                )}
                                 <Link
                                     to={MODULE.signals.path}
                                     className="topnav__bell"
@@ -262,7 +283,12 @@ const TopNav = () => {
                 side="left"
                 title={BRAND.name}
             >
-                <nav className="stack stack-5" aria-label="Modules">
+                <nav className="stack stack-3" aria-label="Modules">
+                    {!onToggleSidebar && landingLinks.map(([href, label]) => (
+                        <a key={href} className="drawer-item" href={href} onClick={() => setDrawerOpen(false)}>
+                            {label}
+                        </a>
+                    ))}
                     {sections.map((section) => (
                         <div key={section.group} className="stack stack-1">
                             <span className="drawer-group-label">{section.group}</span>

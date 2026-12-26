@@ -16,7 +16,7 @@
  */
 .app-shell {
     display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-columns: 228px minmax(0, 1fr);
     align-items: start;
     min-height: 100dvh;
 }
@@ -40,8 +40,8 @@
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    gap: var(--sp-6);
-    padding: var(--sp-5) var(--sp-4) var(--sp-6);
+    gap: var(--sp-5);
+    padding: var(--sp-3) var(--sp-3) var(--sp-5);
     background: var(--surface-1);
     border-right: 1px solid var(--border);
     overflow-y: auto;
@@ -52,7 +52,7 @@
 }
 
 .sidebar__brand {
-    padding: var(--sp-2) var(--sp-2) var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
     flex: none;
 }
 
@@ -90,7 +90,7 @@
     display: flex;
     align-items: center;
     gap: var(--sp-3);
-    padding: 9px var(--sp-3);
+    padding: 8px var(--sp-3);
     border-radius: var(--r-md);
     font-size: var(--fs-sm);
     font-weight: var(--fw-medium);
@@ -99,7 +99,7 @@
     transition: color var(--dur-fast) var(--ease-out);
 }
 
-.sidebar__item:hover { color: var(--text-primary); }
+.sidebar__item:hover { background: var(--surface-2); color: var(--text-primary); }
 
 .sidebar__item--active { color: var(--text-primary); font-weight: var(--fw-semi); }
 
@@ -113,8 +113,7 @@
     inset: 0;
     z-index: -1;
     border-radius: var(--r-md);
-    background: var(--brand-wash);
-    border: 1px solid rgba(127, 107, 240, .3);
+    background: var(--surface-3);
 }
 
 .sidebar__item--active .sidebar__item-icon { color: var(--brand-violet-soft); }
@@ -129,12 +128,9 @@
 }
 
 .logo__word {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.16em;
-    /* The wordmark is set in caps with wide tracking — the mark supplies
-       the colour, so the word itself stays plain ink. */
-    text-transform: uppercase;
+    font-weight: var(--fw-semi);
+    letter-spacing: -.04em;
+    font-size: 19px;
 }
 
 /* ── Top navigation ─────────────────────────────────────────────────────── */
@@ -146,11 +142,11 @@
        account dropdown lives in — so the whole bar has to outrank page
        content for the panel to paint over it. Still below overlays. */
     z-index: var(--z-dropdown);
-    background: transparent;
+    background: var(--plane);
     transition: background var(--dur-base) var(--ease-out),
                 border-color var(--dur-base) var(--ease-out),
                 backdrop-filter var(--dur-base) var(--ease-out);
-    border-bottom: 1px solid transparent;
+    border-bottom: 1px solid var(--border);
 }
 
 /* Glass only once there is content behind it to blur. */
@@ -164,7 +160,7 @@
 /* The signed-in bar always has a solid backing and a border — there is no
    hero content behind it for the glass-on-scroll treatment to reveal. */
 .topnav--framed {
-    background: var(--surface-1);
+    background: var(--plane);
     border-bottom-color: var(--border);
 }
 
@@ -302,7 +298,7 @@
     place-items: center;
     border-radius: var(--r-full);
     background: var(--status-critical);
-    color: #fff;
+    color: var(--text-on-brand);
     font-size: 9px;
     font-weight: var(--fw-bold);
     /* A ring in the surface colour so the badge separates from the icon
@@ -311,7 +307,7 @@
 }
 
 @media (max-width: 1200px) {
-    .navitem__label { display: none; }
+
     .navitem { padding: 8px; }
     .topnav__search span { display: none; }
     .topnav__search { padding-inline: var(--sp-2); }
@@ -608,14 +604,14 @@
 .page {
     display: block;
     min-height: calc(100dvh - var(--nav-h));
-    padding-block: var(--sp-8) var(--sp-20);
+    padding-block: var(--sp-6) var(--sp-16);
 }
 
 .page-header {
     display: flex;
     flex-direction: column;
     gap: var(--sp-5);
-    margin-bottom: var(--sp-8);
+    margin-bottom: var(--sp-6);
 }
 
 .page-header__row {
@@ -627,8 +623,10 @@
 }
 
 .page-header__title {
+    line-height: 1.2;
+    overflow-wrap: anywhere;
     font-size: var(--fs-2xl);
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-semi);
     letter-spacing: var(--tracking-tight);
 }
 
@@ -672,74 +670,117 @@
     color: var(--text-muted);
 }
 
-/* ── Ambient background ─────────────────────────────────────────────────── */
+.sidebar__group-label { font-size: 11px; }
+.page-header__actions, .section-block__head { flex-wrap: wrap; max-width: 100%; }
+.page-header__row { gap: var(--sp-4); }
 
-.aurora {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
+@media (max-width: 600px) {
+    .page { padding-block: var(--sp-6) var(--sp-12); }
+    .topnav__inner { gap: var(--sp-2); padding-inline: var(--sp-3); }
+    .topnav__lead, .topnav__actions { gap: var(--sp-1); }
+    .topnav .logo__word { font-size: 16px; }
+    .topnav .btn--sm:not(.btn--icon) { padding-inline: 10px; }
+    .menu__chevron { display: none; }
+    .menu__trigger { padding: 3px; }
+    .topnav__search, .topnav__bell, .topnav .btn--icon { min-height: 40px; min-width: 36px; }
+    .topnav .logo { gap: 4px; }
 }
 
-.aurora__mesh {
-    position: absolute;
-    inset: 0;
-    background: var(--gradient-mesh);
+@media (max-width: 370px) {
+    .topnav .logo__word { display: none; }
 }
 
-/* A faint perspective grid — it gives the hero depth without adding an
-   image request. Masked so it fades out rather than ending on a hard line. */
-.aurora__grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 64px 64px;
-    opacity: .5;
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 78%);
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 78%);
+.topnav__path {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    font-weight: 500;
 }
 
-.aurora__orb {
-    position: absolute;
-    width: 46vw;
-    height: 46vw;
-    max-width: 620px;
-    max-height: 620px;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .30;
-    will-change: transform;
+.topnav__path span { color: var(--text-muted); }
+.topnav__path span::after {
+    content: "/";
+    margin-left: var(--sp-3);
+    color: var(--text-faint);
+}
+.topnav__inner--app .topnav__search { min-width: 196px; }
+.topnav__search kbd { margin-left: auto; }
+.sidebar__item { transition: background var(--dur-fast), color var(--dur-fast); }
+.sidebar__item--active .sidebar__item-label { color: var(--text-primary); }
+.sidebar__item--active .sidebar__item-icon { color: var(--brand-violet); }
+.sidebar__group-label { font-weight: 500; letter-spacing: .045em; }
+.sidebar__nav { gap: var(--sp-4); }
+.sidebar__item-bar { border-radius: var(--r-sm); }
+
+@media (min-width: 901px) {
+    .app-shell--compact { grid-template-columns: 64px minmax(0, 1fr); }
+    .app-shell--compact .sidebar { padding-inline: var(--sp-2); }
+    .app-shell--compact .sidebar__brand,
+    .app-shell--compact .sidebar__item { display: flex; justify-content: center; padding-inline: 0; }
+    .app-shell--compact .sidebar__group-label,
+    .app-shell--compact .sidebar__item-label { display: none; }
+    .app-shell--compact .sidebar__group + .sidebar__group {
+        border-top: 1px solid var(--border);
+        padding-top: var(--sp-3);
+    }
+    .app-shell .page-header__row .eyebrow:not(:has(a)) { display: none; }
+}
+@media (max-width: 900px) {
+    .topnav__path, .sidebar-toggle { display: none; }
+    .topnav__inner--app .topnav__search { min-width: 0; }
+    .topnav__inner:not(.topnav__inner--app) .topnav__search { display: none; }
+}
+@media (max-width: 600px) {
+    .topnav:not(.topnav--framed):has(.topnav__bell) .logo__word { display: none; }
 }
 
-.aurora__orb--violet {
-    top: -16%;
-    left: -8%;
-    background: radial-gradient(circle, #7f6bf0, transparent 66%);
+/* Public navigation floats above the landing surface. */
+.topnav:not(.topnav--framed) {
+    top: 14px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 18px auto 0;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+    backdrop-filter: blur(18px);
+    border-radius: 15px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 4%, transparent), var(--shadow-sm);
+}
+.topnav:not(.topnav--framed) .topnav__inner {
+    height: 58px;
+    padding-inline: 20px 12px;
+}
+.navitem:hover { background: var(--surface-3); }
+.topnav__modules--marketing { gap: var(--sp-1); }
+.topnav:not(.topnav--framed) .btn--primary { border-radius: var(--r-md); }
+.topnav--framed .topnav__inner { height: calc(var(--nav-h) - 1px); }
+.app-shell {
+    --nav-h: 56px;
+    --sidebar-bg: color-mix(in srgb, var(--plane) 55%, var(--surface-1));
+}
+.sidebar { background: var(--sidebar-bg); }
+.sidebar__item { padding-block: 7px; }
+.sidebar__item--active .sidebar__item-icon { color: var(--signature-ink); }
+.sidebar__item-bar { background: var(--surface-3); }
+.sidebar__group-label { text-transform: none; font-size: var(--fs-xs); letter-spacing: 0; }
+.sidebar__group { gap: 0; }
+.sidebar__group-items { gap: 1px; }
+.sidebar__brand { display: flex; align-items: center; }
+.topnav--framed .topnav__search { background: var(--surface-1); }
+.topnav--framed .topnav__search:hover { border-color: var(--border-strong); }
+.topnav__path span::after { opacity: .55; }
+
+@media (max-width: 1000px) {
+    .topnav:not(.topnav--framed) .topnav__modules { display: none; }
+    .landing-menu { display: inline-flex; }
+}
+@media (max-width: 600px) {
+    .topnav:not(.topnav--framed) { margin-top: 10px; width: calc(100% - 20px); top: 8px; }
+    .topnav:not(.topnav--framed) .topnav__inner { height: 54px; padding-inline: 10px 8px; }
+    .topnav:not(.topnav--framed) .topnav__actions { gap: 0; }
 }
 
-.aurora__orb--cyan {
-    top: 8%;
-    right: -12%;
-    background: radial-gradient(circle, #22d3ee, transparent 66%);
+
+@media (max-width: 430px) {
+    .topnav:not(.topnav--framed) .logo__word { display: none; }
 }
-
-:root[data-theme="light"] .aurora__orb { opacity: .16; }
-
-/*
- | Everything above the ambient layer.
- |
- | .topnav is deliberately NOT in this list. It sets its own position
- | (sticky) and its own z-index further up, and because this rule appears
- | later in the file with equal specificity it silently overrode both:
- | the bar stopped being sticky, and it dropped to z-index 1 — the same
- | layer as .page, which then won on DOM order. That is what put the
- | account dropdown behind the page and let .page-header__row swallow
- | clicks meant for the menu.
- |
- | Its own rule already puts it above the aurora, so it needs nothing here.
- */
-.page,
-.landing > * { position: relative; z-index: var(--z-base); }

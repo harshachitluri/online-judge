@@ -91,7 +91,7 @@ const Identity = () => {
             <div className="shell">
                 <ErrorState
                     title="Profile couldn't load"
-                    body="Your record is intact — this is a read failure, not data loss."
+                    body="Try loading your profile and progress again."
                     onRetry={() => {
                         analytics.reload();
                         progress.reload();
@@ -106,7 +106,7 @@ const Identity = () => {
             <PageHeader
                 eyebrow={MODULE.identity.group}
                 title={MODULE.identity.label}
-                description={`Your record on ${BRAND.name} — earned, not awarded.`}
+                description={`Your ${BRAND.name} activity, badges and milestones.`}
                 actions={
                     <Button variant="secondary" to={MODULE.control.path} icon={Icons.LuSettings2}>
                         Edit in Settings
@@ -235,7 +235,7 @@ const Identity = () => {
             {/* ── Figures ───────────────────────────────────────────── */}
 
             <motion.div
-                className="autogrid"
+                className="autogrid stats-grid"
                 style={{ "--min": "205px", marginTop: "var(--sp-8)" }}
                 variants={staggerParent(0.06)}
                 initial="initial"
@@ -262,7 +262,7 @@ const Identity = () => {
                 />
                 <StatTile
                     label="Longest streak"
-                    value={`${streaks.longest} days`}
+                    value={`${streaks.longest} ${streaks.longest === 1 ? "day" : "days"}`}
                     icon={Icons.LuFlame}
                     sub={`${streaks.current} currently`}
                     accent="var(--status-warning)"
@@ -273,7 +273,7 @@ const Identity = () => {
 
             <Section
                 title="Badges"
-                description={`${unlocked.length} of ${badges.length} earned. Each one is a computed fact about your record.`}
+                description={`${unlocked.length} of ${badges.length} earned.`}
                 icon={Icons.LuAward}
                 style={{ marginTop: "var(--sp-8)" }}
             >

@@ -182,7 +182,7 @@ const Deck = () => {
             <div className="shell">
                 <ErrorState
                     title="The Deck couldn't sync"
-                    body="Your analytics didn't come back. This is usually a connection blip rather than lost data."
+                    body="Check your connection and retry loading your progress."
                     onRetry={() => {
                         analytics.reload();
                         progress.reload();
@@ -204,7 +204,7 @@ const Deck = () => {
                             Analytics
                         </Button>
                         <Button variant="primary" to={MODULE.vault.path} icon={Icons.LuBoxes}>
-                            Browse Problems
+                            Browse problems
                         </Button>
                     </>
                 }
@@ -213,14 +213,14 @@ const Deck = () => {
             {/* ── Standing ──────────────────────────────────────────── */}
 
             <motion.div
-                className="autogrid"
+                className="autogrid stats-grid deck-stats"
                 style={{ "--min": "210px", marginBottom: "var(--sp-6)" }}
                 variants={staggerParent(0.06)}
                 initial="initial"
                 animate="animate"
             >
                 <StatTile
-                    label="Problems conquered"
+                    label="Problems solved"
                     value={fmtNumber(stats?.problemsSolved || 0)}
                     icon={Icons.LuTarget}
                     sub={`of ${fmtNumber(progress.data?.overall?.total || 0)} published`}
@@ -237,7 +237,7 @@ const Deck = () => {
                     label="Current streak"
                     value={`${streaks.current} ${streaks.current === 1 ? "day" : "days"}`}
                     icon={Icons.LuFlame}
-                    sub={`Longest: ${streaks.longest} days`}
+                    sub={`Longest: ${streaks.longest} ${streaks.longest === 1 ? "day" : "days"}`}
                     accent="var(--status-warning)"
                 />
                 <StatTile
@@ -258,15 +258,15 @@ const Deck = () => {
 
             <div className="deck__split">
                 <Card size="lg" edge className="deck__focus">
-                    <div className="row row-between row-wrap" style={{ marginBottom: "var(--sp-5)" }}>
+                    <div className="row row-between row-wrap">
                         <div className="stack stack-1">
                             <span className="eyebrow">
                                 <Icons.LuCompass size={13} /> Recommended next
                             </span>
                             <h2 style={{ fontSize: "var(--fs-lg)" }}>
                                 {focus
-                                    ? `Your thinnest tier is ${focus.difficulty}`
-                                    : "Pick up where you left off"}
+                                    ? `Practice ${focus.difficulty.toLowerCase()} problems`
+                                    : "Continue practicing"}
                             </h2>
                         </div>
 
@@ -368,12 +368,12 @@ const Deck = () => {
 
             <Section
                 title="Ninety days of activity"
-                description="Every square is one day. Darker means more submissions."
+                description="Each square shows one day of submission activity."
                 icon={Icons.LuCalendarDays}
                 style={{ marginTop: "var(--sp-8)" }}
                 action={
                     <Badge tone="neutral" icon={Icons.LuFlame}>
-                        {streaks.activeDays} active days
+                        {streaks.activeDays} active {streaks.activeDays === 1 ? "day" : "days"}
                     </Badge>
                 }
             >
@@ -542,7 +542,7 @@ const Deck = () => {
                                     </span>
                                     <span className="badge-tile__label">{badge.label}</span>
                                     {!badge.unlocked && (
-                                        <span className="badge-tile__lock" aria-label="Locked">
+                                        <span className="badge-tile__lock" role="img" aria-label="Locked">
                                             <Icons.LuLock size={10} />
                                         </span>
                                     )}

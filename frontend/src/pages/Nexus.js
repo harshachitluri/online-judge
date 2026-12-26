@@ -207,7 +207,7 @@ const Nexus = () => {
             <PageHeader
                 eyebrow={MODULE.nexus.group}
                 title={MODULE.nexus.label}
-                description="Approaches, editorials, and the debugging questions nobody wants to ask out loud."
+                description="Discuss solutions, editorials and debugging questions."
                 actions={
                     <Button variant="primary" icon={Icons.LuPlus} onClick={() => setComposing(true)}>
                         Start a thread
@@ -354,7 +354,7 @@ const Composer = ({ open, onClose, onCreated, author }) => {
             open={open}
             onClose={onClose}
             title="Start a thread"
-            description="Posted to this device only, until the Nexus has a server."
+            description="Threads are saved on this device only."
             wide
             footer={
                 <>

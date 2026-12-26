@@ -183,7 +183,7 @@ const Telemetry = () => {
             <div className="shell">
                 <ErrorState
                     title="Analytics didn't load"
-                    body="Your analytics couldn't be fetched. Nothing is lost — this is a read of existing submission rows."
+                    body="Try loading your submission data again."
                     onRetry={analytics.reload}
                 />
             </div>
@@ -197,7 +197,7 @@ const Telemetry = () => {
             <PageHeader
                 eyebrow={MODULE.telemetry.group}
                 title={MODULE.telemetry.label}
-                description="Everything the judge recorded about you, and nothing it didn't. No projections, no smoothing, no vanity metrics."
+                description="Track verdicts, languages and practice streaks across your submissions."
                 actions={
                     <Button variant="secondary" to={MODULE.chronicle.path} icon={Icons.LuHistory}>
                         Submissions
@@ -216,7 +216,7 @@ const Telemetry = () => {
                 <>
                     {/* ── Headline figures ──────────────────────────── */}
 
-                    <div className="autogrid" style={{ "--min": "205px", marginBottom: "var(--sp-8)" }}>
+                    <div className="autogrid stats-grid" style={{ "--min": "205px", marginBottom: "var(--sp-8)" }}>
                         <StatTile
                             label="Total submissions"
                             value={loading ? "—" : fmtNumber(data.totalSubmissions)}
@@ -235,7 +235,7 @@ const Telemetry = () => {
                             label="Current streak"
                             value={`${streaks.current} ${streaks.current === 1 ? "day" : "days"}`}
                             icon={Icons.LuFlame}
-                            sub={`Best: ${streaks.longest} days`}
+                            sub={`Best: ${streaks.longest} ${streaks.longest === 1 ? "day" : "days"}`}
                             accent="var(--status-warning)"
                         />
                         <StatTile
@@ -251,7 +251,7 @@ const Telemetry = () => {
 
                     <Section
                         title="Submission cadence"
-                        description="Submissions per day. Gaps are real zeros, not missing data."
+                        description="Daily submission count."
                         icon={Icons.LuTrendingUp}
                         action={
                             <Segmented items={RANGES} value={range} onChange={setRange} />
@@ -397,7 +397,7 @@ const Telemetry = () => {
                                 <div className="stack stack-3" style={{ width: "100%" }}>
                                     <div className="telemetry__stat">
                                         <span>Longest streak</span>
-                                        <strong className="tnum">{streaks.longest} days</strong>
+                                        <strong className="tnum">{streaks.longest} {streaks.longest === 1 ? "day" : "days"}</strong>
                                     </div>
                                     <div className="telemetry__stat">
                                         <span>Active days (90d)</span>
@@ -427,7 +427,7 @@ const Telemetry = () => {
                             </Button>
                         }
                     >
-                        <div className="table-wrap">
+                        <div className="table-wrap" tabIndex={0} role="region" aria-label="Recent submissions">
                             <table className="table">
                                 <thead>
                                     <tr>

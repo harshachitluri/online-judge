@@ -192,7 +192,7 @@ const Arena = () => {
             <PageHeader
                 eyebrow={MODULE.arena.group}
                 title={MODULE.arena.label}
-                description="Timed rounds against the clock and everyone else. Four formats, from a forty-five minute sprint to a three-hour gauntlet."
+                description="Practice timed problem sets in four round formats."
                 actions={
                     <Segmented
                         items={[
@@ -210,13 +210,10 @@ const Arena = () => {
                     <Icons.LuFlaskConical size={16} aria-hidden="true" />
                     <div className="stack stack-1">
                         <strong style={{ fontSize: "var(--fs-sm)" }}>
-                            Contests is a designed preview
+                            Contest preview
                         </strong>
                         <span style={{ fontSize: "var(--fs-xs)", color: "var(--text-muted)" }}>
-                            Live contest scheduling isn't wired to a backend yet. Every problem
-                            below is real and submitting counts toward your record — but the
-                            start times, entrant counts and placements are illustrative, not a
-                            live event you can register for.
+                            Times, entrants and placements are examples. Submissions count toward your practice record.
                         </span>
                     </div>
                 </div>
@@ -226,7 +223,6 @@ const Arena = () => {
 
             <Section
                 title="Formats"
-                description="Each round type has a different shape and a different point."
                 icon={Icons.LuSwords}
             >
                 <div className="autogrid" style={{ "--min": "230px" }}>

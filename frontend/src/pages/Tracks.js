@@ -269,7 +269,7 @@ export const Pathways = () => (
     <TrackPage
         module={MODULE.pathways}
         noun="topics"
-        description="Topic tracks that sequence the archive from basics to advanced. Work down a topic and the next problem is always the right next problem."
+        description="Practice one topic at a time, from easy problems to harder ones."
         icon="LuRoute"
         fetcher={fetchTopics}
         progressKey="topics"
@@ -282,7 +282,7 @@ export const Constellations = () => (
     <TrackPage
         module={MODULE.constellations}
         noun="companies"
-        description="Problem sets mapped to the companies known to ask them. Useful for a specific interview loop; a poor substitute for actually understanding the technique."
+        description="Browse interview problems by company and track your progress."
         icon="LuOrbit"
         fetcher={fetchCompanies}
         progressKey="companies"

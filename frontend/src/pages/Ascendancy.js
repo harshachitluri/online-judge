@@ -118,7 +118,7 @@ const Ascendancy = () => {
             <PageHeader
                 eyebrow={MODULE.ascendancy.group}
                 title={MODULE.ascendancy.label}
-                description="Ranked by unique problems conquered — not by how many times you pressed submit. Ties break on total accepted submissions."
+                description="Ranked by unique problems solved. Total accepted submissions break ties."
                 actions={
                     <Segmented
                         items={[
@@ -132,7 +132,7 @@ const Ascendancy = () => {
                 }
             >
                 {!loading && entries.length > 0 && (
-                    <div className="autogrid" style={{ "--min": "200px" }}>
+                    <div className="autogrid stats-grid" style={{ "--min": "200px" }}>
                         <StatTile
                             label="Ranked solvers"
                             value={fmtNumber(totals.solvers)}
@@ -213,7 +213,7 @@ const Ascendancy = () => {
                             body="Only the ranked window is searchable — try widening it to Top 100."
                         />
                     ) : (
-                        <div className="table-wrap">
+                        <div className="table-wrap" tabIndex={0} role="region" aria-label="Rankings">
                             <table className="table">
                                 <thead>
                                     <tr>

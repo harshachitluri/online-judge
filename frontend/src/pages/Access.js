@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import * as Icons from "react-icons/lu";
 import { FcGoogle } from "react-icons/fc";
 
-import { BRAND, MODULE } from "../config/brand";
+import { MODULE } from "../config/brand";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { errorMessage } from "../api/client";
@@ -13,8 +13,7 @@ import {
     Button, Card, Field, Input, PasswordInput, StrengthMeter, scorePassword,
     CodeInput, Segmented
 } from "../components/ui";
-import { Aurora } from "../components/shell/AppShell";
-import Logo, { Mark } from "../components/shell/Logo";
+import Logo from "../components/shell/Logo";
 import { staggerParent, riseChild } from "../lib/motion";
 
 /*
@@ -118,8 +117,8 @@ const GoogleButton = ({ onCredential, disabled }) => {
             <div className="google-fallback">
                 <FcGoogle size={17} aria-hidden="true" />
                 <span>
-                    Google sign-in isn't configured on this deployment.
-                    <span className="text-faint"> Set REACT_APP_GOOGLE_CLIENT_ID to enable it.</span>
+                    Google sign-in is unavailable. Use email to continue.
+
                 </span>
             </div>
         );
@@ -149,15 +148,8 @@ const GoogleButton = ({ onCredential, disabled }) => {
 
 /* ── Shared frame ──────────────────────────────────────────────────────── */
 
-/*
- | A two-column frame: the form on the left, an editorial panel on the
- | right that gives the page some weight without competing with the form.
- | The panel is hidden below 940px — on a phone, a login form should be a
- | login form.
- */
-const AccessFrame = ({ eyebrow, title, description, aside, children, footer }) => (
+const AccessFrame = ({ title, description, children, footer }) => (
     <div className="access">
-        <Aurora grid />
 
         <div className="access__bar">
             <Logo />
@@ -174,7 +166,6 @@ const AccessFrame = ({ eyebrow, title, description, aside, children, footer }) =
                 animate="animate"
             >
                 <motion.div className="stack stack-2" variants={riseChild}>
-                    <span className="eyebrow">{eyebrow}</span>
                     <h1 className="access__title">{title}</h1>
                     <p className="access__desc">{description}</p>
                 </motion.div>
@@ -187,40 +178,9 @@ const AccessFrame = ({ eyebrow, title, description, aside, children, footer }) =
                     </motion.div>
                 )}
             </motion.div>
-
-            <aside className="access__aside" aria-hidden="true">
-                {aside}
-            </aside>
         </div>
     </div>
 );
-
-/* The editorial panel. Purely decorative, hence aria-hidden on the wrapper. */
-const AsidePanel = ({ points }) => (
-    <div className="access-panel">
-        <Mark size={38} animated />
-
-        <h2 className="access-panel__title">{BRAND.tagline}</h2>
-
-        <ul className="access-panel__list">
-            {points.map((point) => {
-                const Icon = Icons[point.icon] || Icons.LuCheck;
-                return (
-                    <li key={point.text}>
-                        <span className="access-panel__icon">
-                            <Icon size={15} />
-                        </span>
-                        <span>{point.text}</span>
-                    </li>
-                );
-            })}
-        </ul>
-
-        <div className="access-panel__glow" />
-    </div>
-);
-
-/* ── Validation ────────────────────────────────────────────────────────── */
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -522,21 +482,11 @@ export const Enter = () => {
 
     return (
         <AccessFrame
-            eyebrow={<><Icons.LuKeyRound size={13} /> Access</>}
-            title="Re-enter the proving ground"
-            description="Your streaks, submissions and progress are exactly where you left them."
-            aside={
-                <AsidePanel
-                    points={[
-                        { icon: "LuHistory", text: "Every submission you have ever made, kept" },
-                        { icon: "LuMailCheck", text: "No password? Sign in with a code sent to your email" },
-                        { icon: "LuLock", text: "Sessions are httpOnly cookies, not localStorage tokens" }
-                    ]}
-                />
-            }
+            title="Sign in"
+            description="Continue practicing with your saved drafts and submissions."
             footer={
                 <>
-                    New here? <Link to="/join" className="access__link">Claim a handle</Link>
+                    New here? <Link to="/join" className="access__link">Create an account</Link>
                 </>
             }
         >
@@ -771,18 +721,8 @@ export const Join = () => {
 
     return (
         <AccessFrame
-            eyebrow={<><Icons.LuUserPlus size={13} /> Enrolment</>}
-            title="Claim your handle"
-            description="One account. Every module. Nothing to pay and nothing to cancel."
-            aside={
-                <AsidePanel
-                    points={[
-                        { icon: "LuZap", text: "A real sandboxed judge, not a syntax checker" },
-                        { icon: "LuSparkles", text: "Sage analyses your code without uploading it" },
-                        { icon: "LuChartNoAxesColumn", text: "Analytics derived from your own record" }
-                    ]}
-                />
-            }
+            title="Create an account"
+            description="Save your solutions and track your progress."
             footer={
                 <>
                     Already enrolled? <Link to="/enter" className="access__link">Sign in</Link>
@@ -1029,18 +969,8 @@ export const Recover = () => {
 
     return (
         <AccessFrame
-            eyebrow={<><Icons.LuLifeBuoy size={13} /> Recovery</>}
-            title="Recover your access"
+            title="Reset your password"
             description="We'll email a 6-digit verification code to the address on your account — enter it here with a new password."
-            aside={
-                <AsidePanel
-                    points={[
-                        { icon: "LuShieldCheck", text: "Codes are single-use and expire in 10 minutes" },
-                        { icon: "LuMailCheck", text: "We never reveal whether an address is registered" },
-                        { icon: "LuKeyRound", text: "Signed in with Google? Use the Google button instead" }
-                    ]}
-                />
-            }
             footer={
                 <>
                     Remembered it? <Link to="/enter" className="access__link">Back to sign in</Link>
@@ -1264,17 +1194,8 @@ export const ResetPassword = () => {
     if (!token) {
         return (
             <AccessFrame
-                eyebrow={<><Icons.LuKeyRound size={13} /> Recovery</>}
                 title="Missing reset link"
                 description="This page needs a token from the email link — it isn't meant to be opened directly."
-                aside={
-                    <AsidePanel
-                        points={[
-                            { icon: "LuMailCheck", text: "Request a new link from the recovery page" },
-                            { icon: "LuTimer", text: "Links expire after one hour" }
-                        ]}
-                    />
-                }
                 footer={
                     <>
                         <Link to="/recover" className="access__link">Request a new link</Link>
@@ -1297,18 +1218,8 @@ export const ResetPassword = () => {
 
     return (
         <AccessFrame
-            eyebrow={<><Icons.LuKeyRound size={13} /> Recovery</>}
             title="Choose a new password"
             description="This link is single-use — once it works, it stops working."
-            aside={
-                <AsidePanel
-                    points={[
-                        { icon: "LuShieldCheck", text: "Your session updates immediately after this" },
-                        { icon: "LuLock", text: "The old password stops working the moment you submit" },
-                        { icon: "LuTimer", text: "Links expire one hour after being requested" }
-                    ]}
-                />
-            }
             footer={
                 <>
                     <Link to="/enter" className="access__link">Back to sign in</Link>

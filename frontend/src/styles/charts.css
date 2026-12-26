@@ -269,13 +269,9 @@
     background: var(--surface-1);
     border: 1px solid var(--border);
     border-radius: var(--r-lg);
-    transition: border-color var(--dur-base) var(--ease-out),
-                transform var(--dur-base) var(--ease-out);
-}
-
-.stat-tile:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-tile__top {
@@ -318,8 +314,7 @@
     background: var(--surface-2);
 }
 
-/* Proportional figures — this is a standalone number, not a column that
-   needs to align vertically. */
+
 .stat-tile__value {
     font-size: var(--fs-2xl);
     font-weight: var(--fw-bold);

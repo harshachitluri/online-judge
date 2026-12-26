@@ -165,7 +165,7 @@ const Control = () => {
             <PageHeader
                 eyebrow={MODULE.control.group}
                 title={MODULE.control.label}
-                description={`Everything about how ${BRAND.name} looks, behaves and represents you.`}
+                description={`Manage your ${BRAND.name} profile, appearance and editor.`}
                 actions={
                     dirty && (
                         <Badge tone="warning" icon={Icons.LuCircleDot} size="lg">
@@ -342,7 +342,7 @@ const Control = () => {
                             <Card size="lg" className="stack stack-6">
                                 <CardHeader
                                     title="Colour scheme"
-                                    subtitle="Dark is the designed default; light is a selected counterpart, not an inversion."
+                                    subtitle="Choose a theme or follow your device settings."
                                     icon={Icons.LuPalette}
                                 />
 

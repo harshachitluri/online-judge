@@ -122,7 +122,7 @@ const Oracle = () => {
             <PageHeader
                 eyebrow={MODULE.oracle.group}
                 title={MODULE.oracle.label}
-                description="One query across problems, topics, companies and discussions. For jumping somewhere you already know, press ⌘K instead."
+                description="Find problems, topics, companies and discussions."
             >
                 <Input
                     type="search"
@@ -173,7 +173,7 @@ const Oracle = () => {
                     <EmptyState
                         icon={Icons.LuTelescope}
                         title="Search everything"
-                        body="Type anything — a technique, a problem title, a company, or a phrase from a discussion. Results group themselves."
+                        body="Try a problem title, company or technique."
                     />
                 </div>
             ) : loading ? (

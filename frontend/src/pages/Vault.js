@@ -109,7 +109,7 @@ const Vault = () => {
     const difficulty = params.get("difficulty") || "";
     const tag = params.get("tag") || "";
     const sort = params.get("sort") || "-createdAt";
-    const view = params.get("view") || "grid";
+    const view = params.get("view") || "list";
     const page = Number(params.get("page")) || 1;
 
     const [searchDraft, setSearchDraft] = useState(search);
@@ -264,7 +264,7 @@ const Vault = () => {
                 <div className="filterbar">
                     <Input
                         type="search"
-                        placeholder="Search the archive by title or statement…"
+                        placeholder="Search problems…"
                         leadingIcon={Icons.LuSearch}
                         value={searchDraft}
                         onChange={(e) => setSearchDraft(e.target.value)}
@@ -399,7 +399,7 @@ const Vault = () => {
                 </motion.div>
             ) : (
                 <div className="table-wrap">
-                    <table className="table table--rowlink">
+                    <table className="table vault-table">
                         <thead>
                             <tr>
                                 <th scope="col">Problem</th>
@@ -423,8 +423,18 @@ const Vault = () => {
                                                 to={forgePath(problem.slug)}
                                                 style={{ fontWeight: "var(--fw-medium)" }}
                                             >
+                                                {solvedIds.has(problem._id) && (
+                                                    <span className="vault-solved">Solved</span>
+                                                )}
                                                 {problem.title}
                                             </Link>
+                                            <span className="vault-detail">
+                                                {problem.tags?.length > 0 && (
+                                                    <span className="stack">{problem.tags.slice(0, 2).join(" · ")}</span>
+                                                )}
+                                                {acceptance !== "—" && acceptance + " accepted · "}
+                                                {fmtNumber(problem.submissionCount || 0)} attempts
+                                            </span>
                                         </td>
                                         <td><DifficultyBadge level={problem.difficulty} /></td>
                                         <td>

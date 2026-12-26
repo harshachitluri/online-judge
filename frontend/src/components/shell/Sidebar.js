@@ -27,7 +27,8 @@ const SidebarItem = ({ module }) => {
         <NavLink
             to={module.path}
             className={({ isActive }) => `sidebar__item ${isActive ? "sidebar__item--active" : ""}`}
-            title={module.blurb}
+            aria-label={module.label}
+            title={module.label}
         >
             {({ isActive }) => (
                 <>
@@ -48,14 +49,14 @@ const SidebarItem = ({ module }) => {
     );
 };
 
-const Sidebar = () => {
+const Sidebar = ({ compact }) => {
     const { isAdmin } = useAuth();
     const sections = sidebarSections({ isAdmin });
 
     return (
         <aside className="sidebar" aria-label="Main navigation">
             <div className="sidebar__brand">
-                <Logo to={MODULE.deck.path} />
+                <Logo to={MODULE.deck.path} showWord={!compact} />
             </div>
 
             <nav className="sidebar__nav">

@@ -547,7 +547,7 @@ export const ActivityHeatmap = ({ data = [], weeks = 20, onSelect }) => {
             </div>
 
             <div className="row row-between" style={{ fontSize: "var(--fs-2xs)", color: "var(--text-muted)" }}>
-                <span>{byDay.size} active days</span>
+                <span>{byDay.size} active {byDay.size === 1 ? "day" : "days"}</span>
 
                 <span className="row" style={{ gap: "var(--sp-1)" }}>
                     Less

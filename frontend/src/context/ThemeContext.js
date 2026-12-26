@@ -1,3 +1,4 @@
+import { useMediaQuery } from "../hooks";
 import React, {
     createContext, useContext, useEffect, useMemo, useState, useCallback
 } from "react";
@@ -46,21 +47,15 @@ export const ThemeProvider = ({ children }) => {
     const [reduceMotion, setReduceMotionState] = useState(() => read(KEYS.motion, false));
     const [editorFontSize, setEditorFontSizeState] = useState(() => read(KEYS.fontSize, 14));
 
-    /* ── Stamp the document ────────────────────────────────────────────── */
+    const systemLight = useMediaQuery("(prefers-color-scheme: light)");
+    const resolvedScheme = scheme === "system" ? (systemLight ? "light" : "dark") : scheme;
 
     useEffect(() => {
-        const root = document.documentElement;
-
-        if (scheme === "system") {
-            // Removing the attribute is what lets the prefers-color-scheme
-            // block in tokens.css take over.
-            root.removeAttribute("data-theme");
-        } else {
-            root.setAttribute("data-theme", scheme);
-        }
-
+        document.documentElement.dataset.theme = resolvedScheme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        meta?.setAttribute("content", resolvedScheme === "light" ? "#f7f7fb" : "#08090b");
         write(KEYS.scheme, scheme);
-    }, [scheme]);
+    }, [scheme, resolvedScheme]);
 
     useEffect(() => {
         document.documentElement.setAttribute("data-density", density);
@@ -72,6 +67,7 @@ export const ThemeProvider = ({ children }) => {
     }, [editorTheme]);
 
     useEffect(() => {
+        document.documentElement.dataset.reduceMotion = String(reduceMotion);
         write(KEYS.motion, reduceMotion);
     }, [reduceMotion]);
 
@@ -79,34 +75,9 @@ export const ThemeProvider = ({ children }) => {
         write(KEYS.fontSize, editorFontSize);
     }, [editorFontSize]);
 
-    /*
-     | Keeps <meta name="theme-color"> in step so mobile browser chrome
-     | matches the app rather than flashing white behind it.
-     */
-    useEffect(() => {
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (!meta) return;
-
-        const resolved =
-            scheme === "system"
-                ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
-                : scheme;
-
-        meta.setAttribute("content", resolved === "light" ? "#f7f7fb" : "#0a0b10");
-    }, [scheme]);
-
-    /* ── Derived ───────────────────────────────────────────────────────── */
-
-    /** What the user is actually looking at, with "system" resolved. */
-    const resolvedScheme = useMemo(() => {
-        if (scheme !== "system") return scheme;
-        if (typeof window === "undefined") return "dark";
-        return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    }, [scheme]);
-
     const toggleScheme = useCallback(() => {
-        setSchemeState((prev) => (prev === "light" ? "dark" : "light"));
-    }, []);
+        setSchemeState(resolvedScheme === "light" ? "dark" : "light");
+    }, [resolvedScheme]);
 
     const value = useMemo(
         () => ({

@@ -8,7 +8,7 @@ import { MODULES, forgePath } from "../../config/brand";
 import { fetchProblems } from "../../services/judge";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
-import { useDebounced, useScrollLock } from "../../hooks";
+import { useDebounced, useScrollLock, useFocusTrap } from "../../hooks";
 import { overlayVariants, modalVariants } from "../../lib/motion";
 import { DifficultyBadge } from "../ui";
 
@@ -65,16 +65,17 @@ const CommandPalette = ({ open, onClose }) => {
     const [problems, setProblems] = useState([]);
     const [searching, setSearching] = useState(false);
 
-    const inputRef = useRef(null);
+    const panelRef = useRef(null);
     const listRef = useRef(null);
 
     const navigate = useNavigate();
     const { isAuthenticated, isAdmin, logout } = useAuth();
-    const { scheme, setScheme } = useTheme();
+    const { resolvedScheme, setScheme, toggleScheme } = useTheme();
 
     const debouncedQuery = useDebounced(query, 220);
 
     useScrollLock(open);
+    useFocusTrap(panelRef, open);
 
     /* ── Reset on open ─────────────────────────────────────────────────── */
 
@@ -83,8 +84,6 @@ const CommandPalette = ({ open, onClose }) => {
         setQuery("");
         setCursor(0);
         setProblems([]);
-        // rAF so the input exists and the entry animation has started.
-        requestAnimationFrame(() => inputRef.current?.focus());
     }, [open]);
 
     /* ── Live problem search ───────────────────────────────────────────── */
@@ -142,11 +141,11 @@ const CommandPalette = ({ open, onClose }) => {
         list.push({
             id: "action-theme",
             group: "Actions",
-            label: scheme === "light" ? "Switch to dark" : "Switch to light",
+            label: resolvedScheme === "light" ? "Switch to dark" : "Switch to light",
             sub: "Appearance",
-            icon: scheme === "light" ? "LuMoon" : "LuSun",
+            icon: resolvedScheme === "light" ? "LuMoon" : "LuSun",
             keywords: "theme dark light appearance mode",
-            run: () => setScheme(scheme === "light" ? "dark" : "light")
+            run: toggleScheme
         });
 
         list.push({
@@ -172,7 +171,7 @@ const CommandPalette = ({ open, onClose }) => {
         }
 
         return list;
-    }, [isAuthenticated, isAdmin, navigate, scheme, setScheme, logout]);
+    }, [isAuthenticated, isAdmin, navigate, resolvedScheme, setScheme, toggleScheme, logout]);
 
     const results = useMemo(() => {
         const q = query.trim();
@@ -254,6 +253,7 @@ const CommandPalette = ({ open, onClose }) => {
                     onMouseDown={(e) => e.target === e.currentTarget && onClose()}
                 >
                     <motion.div
+                        ref={panelRef}
                         className="palette"
                         variants={modalVariants}
                         role="dialog"
@@ -263,7 +263,9 @@ const CommandPalette = ({ open, onClose }) => {
                         <div className="palette__search">
                             <Icons.LuSearch size={17} aria-hidden="true" />
                             <input
-                                ref={inputRef}
+                                role="combobox"
+                                aria-expanded={true}
+                                aria-activedescendant={results[cursor] ? `palette-option-${cursor}` : undefined}
                                 className="palette__input"
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
@@ -283,6 +285,7 @@ const CommandPalette = ({ open, onClose }) => {
                             className="palette__results"
                             id="palette-results"
                             role="listbox"
+                            aria-label="Commands and problems"
                             ref={listRef}
                         >
                             {results.length === 0 && (
@@ -304,6 +307,9 @@ const CommandPalette = ({ open, onClose }) => {
 
                                         <button
                                             type="button"
+                                            id={`palette-option-${i}`}
+                                            tabIndex={-1}
+                                            onMouseDown={(event) => event.preventDefault()}
                                             role="option"
                                             aria-selected={i === cursor}
                                             data-active={i === cursor}

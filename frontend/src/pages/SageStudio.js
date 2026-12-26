@@ -148,7 +148,7 @@ const SageStudio = () => {
             <PageHeader
                 eyebrow={MODULE.sage.group}
                 title={MODULE.sage.label}
-                description="Chat is real AI (Gemini) — your code and question are sent to the server to generate an answer. Complexity and Review stay instant and fully local."
+                description="Chat sends your question and code to Gemini. Complexity and Review run in your browser."
                 actions={
                     <Badge tone="brand" icon={Icons.LuSparkles} size="lg">
                         Powered by Gemini

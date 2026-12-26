@@ -13,7 +13,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { useTheme } from "../context/ThemeContext";
-import { useAsync, useHotkey, useLocalStorage, useIsMobile } from "../hooks";
+import { useAsync, useHotkey, useLocalStorage, useIsMobile, useMediaQuery } from "../hooks";
 import {
     languageMeta, runnableOnly, FALLBACK_STARTER, verdictMeta
 } from "../lib/domain";
@@ -63,25 +63,25 @@ const defineThemes = (monaco) => {
         base: "vs-dark",
         inherit: true,
         rules: [
-            { token: "comment", foreground: "5d6479", fontStyle: "italic" },
-            { token: "keyword", foreground: "9c8ffa" },
+            { token: "comment", foreground: "9598a5", fontStyle: "italic" },
+            { token: "keyword", foreground: "b4beff" },
             { token: "string", foreground: "7ddba8" },
             { token: "number", foreground: "f0a868" },
             { token: "type", foreground: "5eddf5" },
             { token: "function", foreground: "8fb8f5" }
         ],
         colors: {
-            "editor.background": "#0f121b",
-            "editor.foreground": "#e4e6ee",
-            "editorLineNumber.foreground": "#3d4459",
-            "editorLineNumber.activeForeground": "#8a8fa3",
-            "editor.selectionBackground": "#7f6bf03d",
-            "editor.lineHighlightBackground": "#161a26",
-            "editorCursor.foreground": "#7f6bf0",
-            "editorIndentGuide.background1": "#1e2434",
-            "editorWidget.background": "#141824",
-            "editorWidget.border": "#2a3042",
-            "editorSuggestWidget.selectedBackground": "#7f6bf033"
+            "editor.background": "#0d0e11",
+            "editor.foreground": "#f2f4f7",
+            "editorLineNumber.foreground": "#8994a4",
+            "editorLineNumber.activeForeground": "#b8c1cf",
+            "editor.selectionBackground": "#b4beff3d",
+            "editor.lineHighlightBackground": "#191a1e",
+            "editorCursor.foreground": "#b4beff",
+            "editorIndentGuide.background1": "#2a2b30",
+            "editorWidget.background": "#121315",
+            "editorWidget.border": "#2a2b30",
+            "editorSuggestWidget.selectedBackground": "#b4beff33"
         }
     });
 
@@ -89,7 +89,7 @@ const defineThemes = (monaco) => {
         base: "vs",
         inherit: true,
         rules: [
-            { token: "comment", foreground: "9698a8", fontStyle: "italic" },
+            { token: "comment", foreground: "576175", fontStyle: "italic" },
             { token: "keyword", foreground: "5340c0" },
             { token: "string", foreground: "1a7f4e" },
             { token: "number", foreground: "b45309" }
@@ -97,8 +97,8 @@ const defineThemes = (monaco) => {
         colors: {
             "editor.background": "#ffffff",
             "editor.foreground": "#1a1c25",
-            "editorLineNumber.foreground": "#c1c3d1",
-            "editor.selectionBackground": "#7f6bf026",
+            "editorLineNumber.foreground": "#606b7b",
+            "editor.selectionBackground": "#b4beff26",
             "editor.lineHighlightBackground": "#f6f6fb",
             "editorCursor.foreground": "#5340c0"
         }
@@ -149,7 +149,9 @@ const Forge = () => {
 
     const { user } = useAuth();
     const toast = useToast();
-    const { resolvedScheme, editorFontSize } = useTheme();
+    const { resolvedScheme, editorFontSize, reduceMotion } = useTheme();
+    const systemReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+    const animateEditor = !reduceMotion && !systemReducedMotion;
     const isMobile = useIsMobile();
 
     /* ── Data ──────────────────────────────────────────────────────────── */
@@ -289,6 +291,7 @@ const Forge = () => {
 
         setRunning(true);
         setConsoleTab("custom");
+        if (isMobile) document.getElementById("console")?.scrollIntoView();
 
         try {
             const result = await runCode({ language, sourceCode: code, input: customInput });
@@ -303,7 +306,7 @@ const Forge = () => {
         } finally {
             setRunning(false);
         }
-    }, [code, language, customInput, toast]);
+    }, [code, language, customInput, toast, isMobile]);
 
     const onSubmit = useCallback(async () => {
         if (!code?.trim()) {
@@ -314,6 +317,7 @@ const Forge = () => {
         setSubmitting(true);
         setSubmission(null);
         setConsoleTab("judge");
+        if (isMobile) document.getElementById("console")?.scrollIntoView();
 
         const controller = new AbortController();
         pollAbort.current = controller;
@@ -349,7 +353,7 @@ const Forge = () => {
             setSubmitting(false);
             pollAbort.current = null;
         }
-    }, [code, language, problem, toast, historyQuery]);
+    }, [code, language, problem, toast, historyQuery, isMobile]);
 
     /*
      | Report the editor's focus to the global hotkey layer, so single-key
@@ -431,7 +435,7 @@ const Forge = () => {
     const accepted = history.filter((s) => s.verdict === "Accepted").length;
 
     const briefing = (
-        <div className="brief">
+        <div className="brief" id="brief" tabIndex={-1}>
             <div className="brief__head">
                 <div className="stack stack-2" style={{ minWidth: 0 }}>
                     <Link to={MODULE.vault.path} className="brief__back">
@@ -589,7 +593,7 @@ const Forge = () => {
     );
 
     const editor = (
-        <div className="editor">
+        <div className="editor" id="editor" tabIndex={-1}>
             <div className="editor__bar">
                 <Select
                     value={language || ""}
@@ -630,6 +634,7 @@ const Forge = () => {
                     title="Run against your custom input (⌘↵)"
                 >
                     Run
+                    <kbd aria-hidden="true">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+"}↵</kbd>
                 </Button>
 
                 <Button
@@ -642,6 +647,7 @@ const Forge = () => {
                     title="Submit to the judge (⌘S)"
                 >
                     Submit
+                    <kbd aria-hidden="true">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+"}S</kbd>
                 </Button>
             </div>
 
@@ -668,9 +674,10 @@ const Forge = () => {
                             fontLigatures: false,
                             minimap: { enabled: false },
                             scrollBeyondLastLine: false,
-                            smoothScrolling: true,
-                            cursorBlinking: "smooth",
-                            cursorSmoothCaretAnimation: "on",
+                            ariaLabel: "Solution editor",
+                            smoothScrolling: animateEditor,
+                            cursorBlinking: animateEditor ? "smooth" : "solid",
+                            cursorSmoothCaretAnimation: animateEditor ? "on" : "off",
                             padding: { top: 16, bottom: 16 },
                             renderLineHighlight: "all",
                             lineNumbersMinChars: 3,
@@ -697,7 +704,7 @@ const Forge = () => {
     ];
 
     const consolePanel = (
-        <div className="console">
+        <div className="console" id="console" tabIndex={-1}>
             <div className="console__bar">
                 <Tabs items={consoleTabs} value={consoleTab} onChange={setConsoleTab} />
             </div>
@@ -746,6 +753,13 @@ const Forge = () => {
 
     return (
         <div className="forge">
+            {isMobile && (
+                <nav className="forge-jumps" aria-label="Workspace panels">
+                    <a href="#brief">Problem</a>
+                    <a href="#editor">Editor</a>
+                    <a href="#console">Results</a>
+                </nav>
+            )}
             <Splitter
                 direction="horizontal"
                 initial={40}

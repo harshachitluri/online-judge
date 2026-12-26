@@ -15,11 +15,27 @@ import { motion } from "framer-motion";
 /**
  * @param {Array<{id, label, icon?, count?}>} items
  */
+const moveSelection = (event) => {
+    const tabs = [...event.currentTarget.querySelectorAll('[role="tab"]')];
+    const current = tabs.indexOf(event.target);
+    if (current < 0) return;
+    const next = {
+        ArrowRight: (current + 1) % tabs.length,
+        ArrowLeft: (current + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+};
+
 export const Tabs = ({ items = [], value, onChange, className = "" }) => {
     const groupId = useId();
 
     return (
-        <div className={`tabs ${className}`} role="tablist">
+        <div className={`tabs ${className}`} role="tablist" onKeyDown={moveSelection}>
             {items.map((item) => {
                 const selected = item.id === value;
                 const Icon = item.icon;
@@ -31,21 +47,11 @@ export const Tabs = ({ items = [], value, onChange, className = "" }) => {
                         role="tab"
                         id={`${groupId}-${item.id}`}
                         aria-selected={selected}
-                        aria-controls={`${groupId}-${item.id}-panel`}
                         // Only the active tab is a tab stop; arrow keys move
                         // between them, which is the ARIA tabs pattern.
                         tabIndex={selected ? 0 : -1}
                         className="tabs__tab"
                         onClick={() => onChange?.(item.id)}
-                        onKeyDown={(event) => {
-                            const dir = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-                            if (!dir) return;
-
-                            event.preventDefault();
-                            const index = items.findIndex((i) => i.id === value);
-                            const next = items[(index + dir + items.length) % items.length];
-                            onChange?.(next.id);
-                        }}
                     >
                         {Icon && (
                             <span aria-hidden="true" style={{ display: "grid" }}>
@@ -102,7 +108,7 @@ export const Segmented = ({ items = [], value, onChange, className = "", size })
     return (
         <div
             className={`segmented ${className}`}
-            role="tablist"
+            role="tablist" onKeyDown={moveSelection}
             aria-orientation="horizontal"
         >
             {items.map((item) => {
@@ -146,11 +152,6 @@ export const Segmented = ({ items = [], value, onChange, className = "", size })
 
 /* ── Avatar ────────────────────────────────────────────────────────────── */
 
-/*
- | The gradient is derived from the name, so a person keeps the same
- | identity colour on every screen without the backend storing an avatar.
- | The hues are spread 46° apart so two adjacent names rarely collide.
- */
 const hashString = (value = "") => {
     let hash = 0;
     for (let i = 0; i < value.length; i += 1) {
@@ -162,7 +163,7 @@ const hashString = (value = "") => {
 
 export const avatarGradient = (name = "") => {
     const hue = hashString(name) % 360;
-    return `linear-gradient(135deg, hsl(${hue} 62% 48%), hsl(${(hue + 46) % 360} 68% 40%))`;
+    return `hsl(${hue} 37% 29%)`;
 };
 
 const initialsOf = (name = "") => {

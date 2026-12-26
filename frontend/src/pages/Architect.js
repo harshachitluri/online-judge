@@ -459,7 +459,7 @@ const Architect = () => {
                     action={<Button variant="primary" icon={Icons.LuPlus} onClick={() => setModal({ type: "create" })}>New problem</Button>}
                 />
             ) : (
-                <div className="table-wrap">
+                <div className="table-wrap" tabIndex={0} role="region" aria-label="Problem administration">
                     <table className="table">
                         <thead>
                             <tr>
